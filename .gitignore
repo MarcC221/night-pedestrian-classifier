@@ -1,0 +1,15 @@
+# LLVIP images and our crops stay out of the repository (licence: we do not redistribute them).
+# Only these two: results/data/ (the data figures) and data/processed/splits.json are kept.
+/data/LLVIP/
+/data/processed/*.pt
+# trained models are large; they are rebuilt by the experiments
+checkpoints/
+# files built for upload to Kaggle (rebuilt by kaggle/make_package.py); they contain the crops
+kaggle/upload/
+# the smoke check uses 256 crops: its numbers mean nothing and must not be mistaken for results
+results/smoke/
+# made by Python and pytest by themselves
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

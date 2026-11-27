@@ -1,0 +1,21 @@
+{
+  "comment": "A check on a laptop that everything runs: 256 training crops, 2 epochs. Its numbers mean nothing.",
+  "name": "smoke",
+  "crops_folder": "data/processed",
+  "results_folder": "results/smoke",
+  "checkpoint_folder": "checkpoints/smoke",
+  "protocol_file": "configs/protocol.json",
+  "models": [
+    {"type": "majority"},
+    {"type": "heat_rule"},
+    {"type": "visible", "pretrained": true},
+    {"type": "thermal", "pretrained": true},
+    {"type": "early_fusion", "pretrained": true},
+    {"type": "late_fusion", "pretrained": true, "hidden": 128, "dropout": 0.2}
+  ],
+  "seeds": [0],
+  "split": "val",
+  "limit_train": 256,
+  "limit_eval": 128,
+  "trainer": {"epochs": 2, "batch_size": 32, "learning_rate": 0.0003, "weight_decay": 0.0001, "flip": true}
+}

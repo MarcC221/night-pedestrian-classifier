@@ -1,0 +1,15 @@
+{
+  "comment": "C3: the two baselines, measured on the validation split.",
+  "name": "baselines",
+  "crops_folder": "data/processed",
+  "results_folder": "results/baselines",
+  "checkpoint_folder": "checkpoints/baselines",
+  "protocol_file": "configs/protocol.json",
+  "models": [
+    {"type": "majority"},
+    {"type": "heat_rule"}
+  ],
+  "seeds": [0],
+  "split": "val",
+  "trainer": {"epochs": 8, "batch_size": 64, "learning_rate": 0.0003, "weight_decay": 0.0001, "flip": true}
+}

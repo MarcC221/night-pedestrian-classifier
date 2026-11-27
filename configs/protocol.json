@@ -1,0 +1,17 @@
+{
+  "comment": "Fixed on 15 November 2026, before any network was trained (see GOAL.md). Not to be changed once the experiments have started.",
+  "metric": "balanced_accuracy",
+  "degradations": {
+    "dark": [0.5, 0.25, 0.1],
+    "blur": [3, 5, 9],
+    "noise": [0.05, 0.1, 0.2]
+  },
+  "seeds": [0, 1, 2],
+  "training_data": "clean",
+  "success": {
+    "main_fusion_model": "late_fusion",
+    "clean_gain_over_best_single_points": 1.0,
+    "max_loss_against_thermal_points": 2.0,
+    "min_drop_saved_against_visible_points": 10.0
+  }
+}

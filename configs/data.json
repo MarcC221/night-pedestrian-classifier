@@ -1,0 +1,19 @@
+{
+  "comment": "Settings of the data preparation: python prepare_data.py configs/data.json",
+  "llvip_folder": "data/LLVIP",
+  "crops_folder": "data/processed",
+  "figures_folder": "results/data",
+  "seed": 42,
+  "frame_step": 5,
+  "train_share": 0.70,
+  "val_share": 0.15,
+  "min_height": 40,
+  "crop_height": 128,
+  "crop_width": 64,
+  "margin": 0.10,
+  "negative_kinds": ["near", "warm", "near", "warm", "random"],
+  "max_iou": 0.10,
+  "max_covered": 0.25,
+  "max_iou_between_negatives": 0.30,
+  "attempts": 30
+}

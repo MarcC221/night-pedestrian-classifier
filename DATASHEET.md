@@ -1,0 +1,34 @@
+# Data sheet: Seeing in the Dark
+
+Marc Chehwan, Joseph AbdelKarim. Programming for AI and ML, USJ / ESIB, 2026.
+
+## The five lines
+
+1. **Source:** LLVIP, *A Visible-infrared Paired Dataset for Low-light Vision* (Jia et al., ICCV Workshops 2021), <https://bupt-ai-cz.github.io/LLVIP/>: visible and thermal image pairs of 26 streets at night, downloaded on 15 November 2026.
+2. **Licence:** LLVIP's own terms of use: free for non-commercial research and teaching, no commercial use, no use to identify people, and the paper must be cited.
+3. **Size:** 15,488 image pairs with 42,432 pedestrian boxes. We keep one frame in 5 of each scene: 3,109 pairs, cut into 17,000 crop pairs of 128 × 64 pixels (8,500 pedestrian, 8,500 background).
+4. **Labelling:** the pedestrian boxes were drawn by the LLVIP authors. A crop of a pedestrian box is labelled 1; a background crop, taken from the same image away from every pedestrian (IoU below 0.10), is labelled 0.
+5. **Known limitation:** only pedestrians are labelled, so a person the annotators missed can end up in a background crop; and all images come from one camera, in one city, in the evening.
+
+## The split
+
+Whole scenes (filming locations) go to one split, so the test streets are never seen in training.
+The scenes are shuffled with the fixed **seed 42**, then shared 70 / 15 / 15 % by number of image pairs.
+The split was saved to `data/processed/splits.json` **before any training**.
+
+| split | scenes | image pairs | crop pairs |
+|---|---|---:|---:|
+| train | 02, 06, 07, 08, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 23, 24, 25, 26 | 2,184 | 11,104 |
+| val | 03, 05, 09 | 433 | 2,672 |
+| test | 01, 04, 14, 21, 22 | 492 | 3,224 |
+
+The **test split is not touched until the end**: the code refuses to measure on it unless the
+experiment file says `"final_test": true`.
+
+## Plots (`results/data/`)
+
+| file | what it shows |
+|---|---|
+| `fig1_scenes.png` | the image pairs of each scene, coloured by split |
+| `fig2_heat_by_kind.png` | the average heat of each kind of crop |
+| `fig3_sample_crops.png` | sample visible / thermal crop pairs of each kind |
