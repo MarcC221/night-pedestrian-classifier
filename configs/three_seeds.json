@@ -1,0 +1,19 @@
+{
+  "comment": "The baselines and the four networks with the three seeds of protocol.json (0, 1, 2), measured on the validation split: mean and standard deviation. Needs a GPU (Kaggle).",
+  "name": "three_seeds",
+  "crops_folder": "data/processed",
+  "results_folder": "results/three_seeds",
+  "checkpoint_folder": "checkpoints/three_seeds",
+  "protocol_file": "configs/protocol.json",
+  "models": [
+    {"type": "majority"},
+    {"type": "heat_rule"},
+    {"type": "visible", "pretrained": true},
+    {"type": "thermal", "pretrained": true},
+    {"type": "early_fusion", "pretrained": true},
+    {"type": "late_fusion", "pretrained": true, "hidden": 128, "dropout": 0.2}
+  ],
+  "seeds": [0, 1, 2],
+  "split": "val",
+  "trainer": {"epochs": 8, "batch_size": 64, "learning_rate": 0.0003, "weight_decay": 0.0001, "flip": true}
+}
