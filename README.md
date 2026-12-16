@@ -42,19 +42,25 @@ choose a GPU, and Save & Run All.
 
 ## Results
 
-Balanced accuracy (%) on the validation split, seed 0 (`results/first_networks/results.md`).
-Only the visible crops are damaged.
+Balanced accuracy (%) on the test split, measured once: mean ± standard deviation over the
+seeds 0, 1, 2 (`results/final_test/results.md`). Only the visible crops are damaged; the
+columns show the strongest level of each damage.
 
 | model | clean | dark 0.1 | blur 9 | noise 0.2 |
 |---|---:|---:|---:|---:|
-| majority (baseline) | 50.0 | 50.0 | 50.0 | 50.0 |
-| heat rule (baseline) | 56.4 | 56.4 | 56.4 | 56.4 |
-| visible only | 96.6 | 70.6 | 90.3 | 52.1 |
-| thermal only | 99.5 | 99.5 | 99.5 | 99.5 |
-| early fusion | 99.2 | 99.0 | 98.0 | 93.8 |
-| late fusion | 99.3 | 99.3 | 99.2 | 99.0 |
+| majority (baseline) | 50.0 ± 0.0 | 50.0 ± 0.0 | 50.0 ± 0.0 | 50.0 ± 0.0 |
+| heat rule (baseline) | 55.7 ± 0.0 | 55.7 ± 0.0 | 55.7 ± 0.0 | 55.7 ± 0.0 |
+| visible only | 96.8 ± 0.4 | 68.4 ± 3.8 | 92.1 ± 1.8 | 51.2 ± 0.9 |
+| thermal only | 98.9 ± 0.1 | 98.9 ± 0.1 | 98.9 ± 0.1 | 98.9 ± 0.1 |
+| early fusion | 99.1 ± 0.1 | 98.5 ± 0.3 | 98.2 ± 0.7 | 81.8 ± 15.5 |
+| late fusion | 99.2 ± 0.1 | 99.0 ± 0.3 | 99.3 ± 0.1 | 98.2 ± 1.0 |
 
-![Balanced accuracy of each model as the visible crops get worse](results/first_networks/comparison_balanced_accuracy.png)
+Against [GOAL.md](GOAL.md): on clean crops, late fusion beats thermal only in all three seeds,
+but by 0.34 points, below our 1-point bar (question 1: no). When the visible crops are damaged,
+it stays within 2 points of thermal only and loses at least 10 points less than visible only,
+except under blur 9, which costs visible only just 4.7 points (question 2: yes, except blur).
+
+![Balanced accuracy of each model as the visible crops get worse](results/final_test/comparison_balanced_accuracy.png)
 
 ## Not ours
 
