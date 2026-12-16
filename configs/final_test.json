@@ -1,0 +1,20 @@
+{
+  "comment": "The final run: the baselines and the four networks with the three seeds of protocol.json (0, 1, 2), measured once on the test split. Needs a GPU (Kaggle).",
+  "name": "final_test",
+  "crops_folder": "data/processed",
+  "results_folder": "results/final_test",
+  "checkpoint_folder": "checkpoints/final_test",
+  "protocol_file": "configs/protocol.json",
+  "models": [
+    {"type": "majority"},
+    {"type": "heat_rule"},
+    {"type": "visible", "pretrained": true},
+    {"type": "thermal", "pretrained": true},
+    {"type": "early_fusion", "pretrained": true},
+    {"type": "late_fusion", "pretrained": true, "hidden": 128, "dropout": 0.2}
+  ],
+  "seeds": [0, 1, 2],
+  "split": "test",
+  "final_test": true,
+  "trainer": {"epochs": 8, "batch_size": 64, "learning_rate": 0.0003, "weight_decay": 0.0001, "flip": true}
+}

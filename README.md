@@ -29,6 +29,7 @@ python prepare_data.py configs/data.json              # crops, split, data figur
 python run_experiment.py configs/baselines.json       # the two baselines
 python run_experiment.py configs/first_networks.json  # the four networks (needs a GPU)
 python run_experiment.py configs/three_seeds.json     # the same with seeds 0, 1, 2 (needs a GPU)
+python run_experiment.py configs/final_test.json      # the final run, once, on the test split (needs a GPU)
 pytest                                                # the tests
 ```
 
@@ -36,7 +37,8 @@ Each experiment writes its tables and figures to `results/<name>/`.
 
 The networks were trained on a free Kaggle GPU: `python kaggle/make_package.py` builds two zips,
 upload them as two **private** Kaggle datasets, add them to a notebook made from
-`kaggle/train_on_kaggle.ipynb`, choose a GPU, and Save & Run All.
+`kaggle/train_on_kaggle.ipynb`, write the experiment file in `CONFIG` (first code cell),
+choose a GPU, and Save & Run All.
 
 ## Results
 
