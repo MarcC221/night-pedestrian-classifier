@@ -12,6 +12,8 @@ The data is described in [DATASHEET.md](DATASHEET.md), the goal in [GOAL.md](GOA
 
 ## Install
 
+With Python 3.11 (we used 3.11.9):
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -30,6 +32,7 @@ python run_experiment.py configs/baselines.json       # the two baselines
 python run_experiment.py configs/first_networks.json  # the four networks (needs a GPU)
 python run_experiment.py configs/three_seeds.json     # the same with seeds 0, 1, 2 (needs a GPU)
 python run_experiment.py configs/final_test.json      # the final run, once, on the test split (needs a GPU)
+python look_closer.py configs/look_closer.json        # the wrong answers of late fusion, table and picture
 pytest                                                # the tests
 ```
 
@@ -61,6 +64,21 @@ it stays within 2 points of thermal only and loses at least 10 points less than 
 except under blur 9, which costs visible only just 4.7 points (question 2: yes, except blur).
 
 ![Balanced accuracy of each model as the visible crops get worse](results/final_test/comparison_balanced_accuracy.png)
+
+## Demo
+
+Give a visible photo, its thermal photo and a box (x1 y1 x2 y2, in pixels): the late-fusion
+network says whether there is a pedestrian in the box. The last number is optional and makes
+the visible photo darker (0.1 = ten times darker).
+
+```bash
+python demo/demo.py data/LLVIP/visible/test/210046.jpg data/LLVIP/infrared/test/210046.jpg 912 575 1054 885 0.1
+```
+
+It needs the trained network `checkpoints/first_networks/late_fusion_seed0.pt`: download it
+from the Releases page of this repository into that folder.
+
+![The demo: a pedestrian found in a photo made ten times darker](demo/answer.png)
 
 ## Not ours
 

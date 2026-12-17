@@ -42,6 +42,8 @@ class CropDataset(Dataset):
         self.__thermal = data["thermal"][keep]
         self.__labels = data["label"][keep]
         self.__kinds = [data["kind"][i] for i in keep.tolist()]
+        self.__image_ids = [data["image_id"][i] for i in keep.tolist()]
+        self.__boxes = [data["box"][i] for i in keep.tolist()]
 
     def __len__(self):
         """len(dataset): the number of crop pairs. PyTorch needs it."""
@@ -65,3 +67,9 @@ class CropDataset(Dataset):
 
     def get_kinds(self):
         return list(self.__kinds)
+
+    def get_image_ids(self):
+        return list(self.__image_ids)
+
+    def get_boxes(self):
+        return list(self.__boxes)

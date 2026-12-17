@@ -8,7 +8,7 @@ Marc Chehwan, Joseph AbdelKarim. Programming for AI and ML, USJ / ESIB, 2026.
 2. **Licence:** LLVIP's own terms of use: free for non-commercial research and teaching, no commercial use, no use to identify people, and the paper must be cited.
 3. **Size:** 15,488 image pairs with 42,432 pedestrian boxes. We keep one frame in 5 of each scene: 3,109 pairs, cut into 17,000 crop pairs of 128 × 64 pixels (8,500 pedestrian, 8,500 background).
 4. **Labelling:** the pedestrian boxes were drawn by the LLVIP authors. A crop of a pedestrian box is labelled 1; a background crop, taken from the same image away from every pedestrian (IoU below 0.10), is labelled 0.
-5. **Known limitation:** only pedestrians are labelled, so a person the annotators missed can end up in a background crop; and all images come from one camera, in one city, in the evening.
+5. **Known limitation:** only pedestrians are labelled, so a person the annotators missed can end up in a background crop; the IoU rule is checked on the box, but the crop is cut with a 10 % margin around it, so a few background crops show part of a person (up to 4 % of the "near" crops and 1 to 3 % of the "random" ones); and all images come from one camera, in one city, in the evening.
 
 ## The split
 

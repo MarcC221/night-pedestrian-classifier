@@ -1,4 +1,5 @@
 """Authors: Marc Chehwan, Joseph AbdelKarim"""
+import json
 from pathlib import Path
 
 import pytest
@@ -6,6 +7,7 @@ import pytest
 from seeing_dark.dataset import CropDataset
 from seeing_dark.evaluation import Clean, Evaluator, Noise, make_degradations
 from seeing_dark.experiment import check_experiment, run_experiment
+from seeing_dark.mistakes import find_mistakes, look_closer
 from seeing_dark.models import build_model, load_model
 from seeing_dark.report import markdown_table, summarise
 from seeing_dark.trainer import Trainer
@@ -85,3 +87,22 @@ def test_the_test_split_is_locked(experiment):
         check_experiment(experiment)
     experiment["final_test"] = True
     check_experiment(experiment)
+
+
+def test_look_closer_finds_every_mistake(crops_folder, data_settings, tmp_path):
+    val = CropDataset(crops_folder / "crops_val.pt")
+    assert len(val.get_image_ids()) == len(val) and len(val.get_boxes()[0]) == 4
+    majority = build_model({"type": "majority", "answer": 1})
+    mistakes = find_mistakes(majority, val)
+    assert len(mistakes) == (val.get_labels() == 0).sum().item()
+    for mistake in mistakes:
+        assert mistake["label"] == 0 and mistake["answer"] == 1
+        assert 0.5 <= mistake["sure"] <= 1
+    majority.save(tmp_path / "majority.pt")
+    with open(tmp_path / "data.json", "w", encoding="utf-8") as fp:
+        json.dump(data_settings, fp)
+    look_closer({"model_file": str(tmp_path / "majority.pt"), "crops_file": str(crops_folder / "crops_val.pt"),
+                 "llvip_folder": data_settings["llvip_folder"], "data_file": str(tmp_path / "data.json"),
+                 "results_folder": str(tmp_path / "look_closer"), "count": 4})
+    assert (tmp_path / "look_closer" / "mistakes.md").exists()
+    assert (tmp_path / "look_closer" / "mistakes.png").exists()

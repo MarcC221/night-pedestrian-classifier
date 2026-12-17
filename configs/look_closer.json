@@ -1,0 +1,9 @@
+{
+  "comment": "C7: the wrong answers of the trained late-fusion network (first_networks, seed 0) on the validation crops.",
+  "model_file": "checkpoints/first_networks/late_fusion_seed0.pt",
+  "crops_file": "data/processed/crops_val.pt",
+  "llvip_folder": "data/LLVIP",
+  "data_file": "configs/data.json",
+  "results_folder": "results/look_closer",
+  "count": 10
+}
