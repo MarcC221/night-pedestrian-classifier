@@ -29,6 +29,7 @@ From the project folder:
 ```bash
 python prepare_data.py configs/data.json              # crops, split, data figures
 python run_experiment.py configs/baselines.json       # the two baselines
+python run_experiment.py configs/smoke.json           # a laptop check: the six models on 256 crops, 2 epochs
 python run_experiment.py configs/first_networks.json  # the four networks (needs a GPU)
 python run_experiment.py configs/three_seeds.json     # the same with seeds 0, 1, 2 (needs a GPU)
 python run_experiment.py configs/final_test.json      # the final run, once, on the test split (needs a GPU)
