@@ -7,12 +7,12 @@ Marc Chehwan, Joseph AbdelKarim. Programming for AI and ML, USJ / ESIB, 2026.
 1. **Source:** LLVIP, *A Visible-infrared Paired Dataset for Low-light Vision* (Jia et al., ICCV Workshops 2021), <https://bupt-ai-cz.github.io/LLVIP/>: visible and thermal image pairs of 26 street scenes (24 at night, 2 in daylight), downloaded on 15 November 2026.
 2. **Licence:** LLVIP's own terms of use: free for non-commercial research and teaching, no commercial use, no use to identify people, and the paper must be cited.
 3. **Size:** 15,488 image pairs with 42,432 pedestrian boxes. We keep one frame in 5 of each scene: 3,109 pairs, cut into 17,000 crop pairs of 128 × 64 pixels (8,500 pedestrian, 8,500 background).
-4. **Labelling:** the pedestrian boxes were drawn by the LLVIP authors. A crop of a pedestrian box is labelled 1; a background crop, taken from the same image away from every pedestrian (IoU below 0.10), is labelled 0.
-5. **Known limitation:** only pedestrians are labelled, so a person the annotators missed can end up in a background crop; the IoU rule is checked on the box, but the crop is cut with a 10 % margin around it, so a few background crops show part of a person (up to 4 % of the "near" crops and 1 to 3 % of the "random" ones); and all images come from one camera, in one city.
+4. **Labelling:** the pedestrian boxes were drawn by the LLVIP authors; they also cover people on bicycles and scooters. A crop of a pedestrian box is labelled 1; a background crop, taken from the same image away from every pedestrian (IoU below 0.10), is labelled 0.
+5. **Known limitation:** a few people are not labelled, so a person the annotators missed can end up in a background crop; the rule against overlaps is checked on the box, but the crop is cut with a 10 % margin around it, so a few background crops show more of a person than the rule allows (3.3 to 5.1 % of the "near" crops and 2.5 to 3.6 % of the "random" ones, depending on the split); and all images come from the same pair of cameras.
 
 ## The split
 
-Whole scenes (one camera view each) go to one split, so no test scene is seen in training.
+Whole scenes go to one split.
 The split is by scene, not by street: test scenes 01 and 04 (215 of the 492 test pairs) show the
 same street corner as training scene 07, from another angle. The two daylight scenes, 25 and 26,
 are both in training, so validation and test are night scenes only.

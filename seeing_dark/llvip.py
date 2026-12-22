@@ -39,7 +39,7 @@ def find_images(llvip_folder, camera):
 
 
 def scene_of(image_id):
-    """The scene (the filming location) of an image: the first two digits of its name."""
+    """The scene of an image: the first two digits of its name."""
     return image_id[:2]
 
 

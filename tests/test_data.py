@@ -41,7 +41,7 @@ def test_split_is_complete_disjoint_and_repeatable():
     train_images = 0
     for scene in first["train"]:
         train_images += len(scenes[scene])
-    assert 0.6 < train_images / 312 < 0.8
+    assert 0.6 < train_images / 319 < 0.8
 
 
 def test_check_split_finds_a_scene_in_two_splits():

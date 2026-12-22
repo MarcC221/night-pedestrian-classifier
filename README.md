@@ -33,7 +33,7 @@ python run_experiment.py configs/smoke.json           # a laptop check: the six 
 python run_experiment.py configs/first_networks.json  # the four networks (needs a GPU)
 python run_experiment.py configs/three_seeds.json     # the same with seeds 0, 1, 2 (needs a GPU)
 python run_experiment.py configs/final_test.json      # the final run, once, on the test split (needs a GPU)
-python look_closer.py configs/look_closer.json        # the wrong answers of late fusion, table and picture
+python look_closer.py configs/look_closer.json        # the wrong answers of late fusion (needs the trained network, see Demo)
 pytest                                                # the tests
 ```
 
@@ -62,7 +62,7 @@ columns show the strongest level of each damage.
 Against [GOAL.md](GOAL.md): on clean crops, late fusion beats thermal only in all three seeds,
 but by 0.34 points, below our 1-point bar (question 1: no). When the visible crops are damaged,
 it stays within 2 points of thermal only and loses at least 10 points less than visible only,
-except under blur 9, which costs visible only just 4.7 points (question 2: yes, except blur).
+except under blur 9, which costs visible only just 4.7 points (question 2: not fully met, because of blur).
 
 ![Balanced accuracy of each model as the visible crops get worse](results/final_test/comparison_balanced_accuracy.png)
 
